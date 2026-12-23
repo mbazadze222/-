@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDI-ID | შენი ინფორმაცია შენთან</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#061329;
+  --surface:#0c2140;
+  --card:#112c50;
+  --blue:#278bea;
+  --cyan:#75d5ff;
+  --white:#f4f8ff;
+  --muted:#a9bdd6;
+  --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:'Noto Sans Georgian',sans-serif;background:var(--bg);color:var(--white);line-height:1.8}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.container{width:min(1150px,90%);margin:auto}
+section{padding:95px 0}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}
+.accent{color:var(--cyan)}
+.muted{color:var(--muted);font-size:13px;line-height:2.1}
+.heading{text-align:center;margin-bottom:48px}
+.heading h2{font-size:clamp(27px,4vw,42px);margin:12px 0}
+.heading p{font-size:12px;color:var(--muted)}
+
+/* HEADER */
+header{
+ position:fixed;top:0;left:0;width:100%;z-index:100;
+ background:rgba(6,19,41,.92);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border)
+}
+nav{
+ height:78px;display:flex;align-items:center;justify-content:space-between;
+ width:min(1150px,90%);margin:auto
+}
+.logo img{width:125px;height:55px;object-fit:contain}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a{font-size:11px;color:#d5e4f7;transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.btn{
+ display:inline-block;background:var(--blue);color:white;
+ padding:13px 23px;border:1px solid var(--blue);
+ border-radius:30px;font-size:12px;font-weight:700;
+ cursor:pointer;transition:.3s
+}
+.btn:hover{background:#55adff;transform:translateY(-3px);box-shadow:0 8px 25px #278bea45}
+.btn-outline{background:transparent;border-color:#75d5ff;color:var(--white)}
+.btn-outline:hover{background:#75d5ff;color:#061329}
+.menu{display:none;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+
+/* HERO */
+.hero{
+ min-height:720px;padding:155px 0 90px;
+ background:
+ radial-gradient(ellipse at 80% 30%,#174c7c 0%,transparent 45%),
+ linear-gradient(130deg,#061329,#0b2345)
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+.hero h1{font-size:clamp(65px,9vw,110px);line-height:1.1;letter-spacing:-5px;margin:22px 0}
+.hero h2{font-size:clamp(23px,3vw,31px);line-height:1.6;margin-bottom:18px}
+.hero p{max-width:510px;color:var(--muted);font-size:13px;line-height:2.2}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-image{position:relative}
+.hero-image img{
+ width:100%;height:440px;object-fit:contain;padding:15px;
+ background:linear-gradient(145deg,#173b64,#0b1c35);
+ border:1px solid var(--border);border-radius:28px;
+ box-shadow:0 25px 70px #0005
+}
+.photo-label{
+ position:absolute;bottom:18px;left:18px;
+ background:#061329ed;padding:13px 18px;border-radius:12px;
+ font-size:11px;border:1px solid var(--border)
+}
+.photo-label span{display:block;color:var(--cyan);font-size:10px}
+
+/* TRUST BAR */
+.trust{background:#0d2342;padding:27px 0;border-block:1px solid var(--border)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center}
+.trust-item{font-size:12px;font-weight:600}
+.trust-item strong{display:block;color:var(--cyan);font-size:27px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-box{
+ padding:40px;border-radius:25px;
+ background:linear-gradient(140deg,#153e6b,#0b2140);
+ border:1px solid var(--border);
+ box-shadow:0 20px 50px #0002
+}
+.about-box .symbol{font-size:65px;color:var(--cyan)}
+.about-box h3{font-size:23px;margin:15px 0}
+.about-box p{font-size:12px;color:var(--muted)}
+.about-text h2{font-size:31px;margin:13px 0}
+.check{font-size:12px;margin-top:13px;color:#dceaff}
+.check span{color:var(--cyan);margin-right:10px}
+
+/* PRODUCTS */
+.products{background:#0a1e3a}
+.product-main{
+ display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;
+ background:linear-gradient(120deg,#14365e,#102746);
+ padding:25px;border-radius:24px;margin-bottom:28px;
+ border:1px solid var(--border)
+}
+.product-main img{width:100%;height:300px;object-fit:contain}
+.product-main h3{font-size:24px;margin:15px 0}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{
+ background:var(--card);padding:17px;border-radius:20px;
+ text-align:center;border:1px solid var(--border);transition:.35s
+}
+.product:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 15px 35px #0003}
+.product img{
+ width:100%;height:230px;object-fit:contain;
+ background:#091a32;border-radius:14px;padding:8px
+}
+.product h3{font-size:14px;margin:15px 0 5px}
+.product p{font-size:11px;color:var(--muted);margin-bottom:15px}
+.product button{
+ background:transparent;color:var(--cyan);border:1px solid var(--cyan);
+ padding:9px 22px;border-radius:25px;cursor:pointer;transition:.3s
+}
+.product button:hover{background:var(--cyan);color:#061329}
+.selected{text-align:center;color:var(--cyan);font-size:13px;margin-top:22px;min-height:25px}
+
+/* TECHNOLOGY */
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.demo h3{font-size:29px;margin:15px 0}
+.switches{display:flex;gap:12px;margin:25px 0}
+.switches button{
+ padding:12px 25px;border:1px solid var(--cyan);
+ background:transparent;color:white;border-radius:12px;cursor:pointer;transition:.3s
+}
+.switches button.active{background:var(--blue);border-color:var(--blue)}
+.qr-image{
+ background:#fff;border-radius:24px;padding:20px;text-align:center;
+ box-shadow:0 20px 50px #0003
+}
+.qr-image img{width:100%;height:330px;object-fit:contain}
+.qr-image h3{font-size:14px;color:#102849;margin:8px}
+.qr-image p{font-size:10px;color:#71839b}
+
+/* STEPS & FEATURES */
+.steps,.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step,.feature{
+ padding:27px;background:var(--card);border-radius:19px;
+ border:1px solid var(--border);transition:.3s
+}
+.step:hover,.feature:hover{transform:translateY(-6px);border-color:var(--cyan)}
+.number{font-size:31px;color:var(--cyan);font-weight:800}
+.icon{font-size:32px;color:var(--cyan);margin-top:8px}
+.step h3,.feature h3{font-size:14px;margin:12px 0}
+.step p,.feature p{font-size:11px;color:var(--muted);line-height:2}
+
+/* PROFILE */
+.profile-section{background:#eaf3ff;color:#102849}
+.profile-section .heading p{color:#637b98}
+.profile-card{
+ max-width:790px;margin:auto;padding:32px;background:white;
+ border-radius:23px;box-shadow:0 20px 60px #10284918
+}
+.profile-top{
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid #e6edf5;padding-bottom:18px;gap:10px
+}
+.status{background:#e5f7ee;color:#16854c;padding:7px 13px;border-radius:20px;font-size:10px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:23px}
+.profile-grid label{font-size:11px;color:#617793}
+.profile-grid input{
+ display:block;width:100%;padding:13px;margin-top:7px;
+ border:1px solid #d9e3ef;border-radius:10px;color:#102849;background:white;outline:none
+}
+.profile-grid input:focus{border-color:#278bea;box-shadow:0 0 0 3px #278bea18}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.profile-result{
+ display:none;background:#f0f6ff;padding:22px;border-radius:13px;
+ margin-top:22px;color:#17395f;font-size:12px;line-height:2
+}
+.profile-result.show{display:block}
+.profile-result h3{margin-bottom:10px}
+
+/* ROADMAP */
+.roadmap{max-width:790px;margin:auto}
+.road{
+ display:grid;grid-template-columns:75px 1fr;gap:20px;
+ padding:20px 0;border-bottom:1px solid var(--border)
+}
+.month{background:#153a63;color:var(--cyan);padding:14px;border-radius:12px;text-align:center;font-weight:800}
+.road h3{font-size:14px;margin-bottom:5px}
+.road p{font-size:11px;color:var(--muted)}
+
+/* SWOT */
+.swot{background:#0a1e3a}
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.swot-card{
+ background:var(--card);border-radius:18px;padding:25px;
+ border:1px solid var(--border);border-left:4px solid var(--cyan);
+ cursor:pointer;transition:.3s
+}
+.swot-card:hover{transform:translateY(-4px)}
+.swot-card:nth-child(2){border-left-color:#e8ad58}
+.swot-card:nth-child(3){border-left-color:#50c69e}
+.swot-card:nth-child(4){border-left-color:#e66a79}
+.swot-card h3{font-size:15px}
+.swot-card p{font-size:11px;color:var(--muted);margin-top:10px}
+.extra{display:none;color:var(--cyan);font-size:11px;margin-top:13px}
+.swot-card.open .extra{display:block}
+
+/* FAQ */
+.faq{max-width:790px;margin:auto}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:13px;margin-bottom:12px;overflow:hidden}
+.faq-q{
+ width:100%;padding:19px;background:none;border:0;color:white;
+ text-align:left;display:flex;justify-content:space-between;gap:15px;
+ cursor:pointer;font-size:12px
+}
+.faq-q span{color:var(--cyan);font-size:18px}
+.faq-a{display:none;padding:0 19px 19px;color:var(--muted);font-size:11px;line-height:2}
+.faq-item.open .faq-a{display:block}
+
+/* CONTACT & FOOTER */
+.contact{
+ text-align:center;
+ background:radial-gradient(ellipse at center,#164a7d,#061329);
+ padding:100px 0
+}
+.contact h2{font-size:clamp(30px,5vw,48px);margin:18px 0}
+.contact p{font-size:12px;color:var(--muted);max-width:600px;margin:0 auto 28px}
+footer{background:#030c1b;padding:27px 0;border-top:1px solid var(--border)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer img{width:110px;height:45px;object-fit:contain}
+.footer p{font-size:10px;color:var(--muted)}
+.disclaimer{font-size:10px;color:#9fb3ce;margin-top:18px;text-align:center}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:850px){
+ .nav-links{
+  display:none;position:absolute;top:78px;left:0;width:100%;
+  background:#061329;flex-direction:column;padding:25px
+ }
+ .nav-links.show{display:flex}
+ .menu{display:block}
+ .nav-cta{display:none}
+ .hero-grid,.about-grid,.demo-grid,.product-main{grid-template-columns:1fr}
+ .trust-grid{grid-template-columns:1fr 1fr}
+ .hero{min-height:auto}
+ .hero-image img{height:350px}
+ .product-grid,.steps,.features{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+ section{padding:65px 0}
+ .product-grid,.steps,.features,.swot-grid{grid-template-columns:1fr}
+ .profile-grid{grid-template-columns:1fr}
+ .hero h1{font-size:62px}
+ .hero-image img{height:290px}
+ .product-main img{height:220px}
+ .about-box{padding:25px}
+ .profile-card{padding:20px}
+ .road{grid-template-columns:60px 1fr;gap:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a class="logo" href="#home"><img src="photo6.JPG" alt="MEDI-ID ლოგო"></a>
+
+<div class="nav-links" id="navLinks">
+<a href="#about">ჩვენ შესახებ</a>
+<a href="#products">სამაჯურები</a>
+<a href="#demo">ტექნოლოგია</a>
+<a href="#profile">ციფრული პროფილი</a>
+<a href="#roadmap">განვითარება</a>
+<a href="#swot">SWOT</a>
+<a href="#faq">კითხვები</a>
+</div>
+
+<a class="btn nav-cta" href="#profile">შექმენი პროფილი ↗</a>
+<button class="menu" onclick="toggleMenu()" aria-label="მენიუს გახსნა">☰</button>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">YOUR HEALTH. OUR PRIORITY.</div>
+<h1>MEDI<span class="accent">-ID</span></h1>
+<h2>შენი ინფორმაცია.<br><span class="accent">შენი უსაფრთხოება.</span></h2>
+<p>ციფრული სამედიცინო იდენტიფიკაციის სამაჯური, რომელიც QR კოდსა და NFC ტექნოლოგიას აერთიანებს. მნიშვნელოვანი ინფორმაცია ყოველთვის შენთან.</p>
+<div class="hero-buttons">
+<a href="#products" class="btn">აღმოაჩინე MEDI-ID ↗</a>
+<a href="#demo" class="btn btn-outline">როგორ მუშაობს?</a>
+</div>
+</div>
+
+<div class="hero-image">
+<img src="photo5.JPG" alt="MEDI-ID სამივე სამაჯური">
+<div class="photo-label">MEDI-ID SMART BRACELET
+<span>QR + NFC TECHNOLOGY</span></div>
+</div>
+</div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+<div class="container trust-grid">
+<div class="trust-item"><strong>♡</strong>ზრუნვა</div>
+<div class="trust-item"><strong>◉</strong>NFC ტექნოლოგია</div>
+<div class="trust-item"><strong>▦</strong>QR კოდი</div>
+<div class="trust-item"><strong>✦</strong>პერსონალური პროფილი</div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container about-grid reveal">
+<div class="about-box">
+<div class="symbol">♡</div>
+<h3>მნიშვნელოვანი ინფორმაცია ყოველთვის შენთან.</h3>
+<p>როცა ადამიანს საკუთარი მდგომარეობის ახსნა არ შეუძლია, სამედიცინო ინფორმაციაზე წვდომა განსაკუთრებით მნიშვნელოვანია.</p>
+</div>
+
+<div class="about-text">
+<div class="eyebrow">WHY MEDI-ID?</div>
+<h2>პრობლემა, რომელსაც <span class="accent">ვპასუხობთ</span></h2>
+<p class="muted">გადაუდებელ სიტუაციაში ადამიანს შესაძლოა არ შეეძლოს ალერგიების, ქრონიკული მდგომარეობის ან მედიკამენტების შესახებ საუბარი. MEDI-ID ამ ინფორმაციას ციფრულ პროფილთან აკავშირებს.</p>
+<div class="check"><span>✓</span> ალერგიების შესახებ ინფორმაცია</div>
+<div class="check"><span>✓</span> ქრონიკული მდგომარეობები</div>
+<div class="check"><span>✓</span> მედიკამენტები</div>
+<div class="check"><span>✓</span> გადაუდებელი საკონტაქტო პირი</div>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">MEET YOUR MEDI-ID</div>
+<h2>აირჩიე შენი <span class="accent">MEDI-ID</span></h2>
+<p>სამი განსხვავებული დიზაინი. ერთი მნიშვნელოვანი დანიშნულება.</p>
+</div>
+
+<div class="product-main reveal">
+<img src="photo5.JPG" alt="MEDI-ID სამივე სამაჯური">
+<div>
+<div class="eyebrow">DESIGNED FOR EVERYDAY LIFE</div>
+<h3>ტექნოლოგია, რომელიც ყოველდღიურად შენთანაა.</h3>
+<p class="muted">აირჩიე შენთვის სასურველი დიზაინი და ატარე მნიშვნელოვანი ინფორმაცია თან. MEDI-ID აერთიანებს პრაქტიკულობას, თანამედროვე ტექნოლოგიასა და პერსონალურ სტილს.</p>
+</div>
+</div>
+
+<div class="product-grid reveal">
+<div class="product">
+<img src="photo4.PNG" alt="MEDI-ID პირველი ფერის სამაჯური">
+<h3>MEDI-ID 01</h3>
+<p>პირველი ფერის დიზაინი</p>
+<button onclick="chooseProduct('MEDI-ID 01')">არჩევა ↗</button>
+</div>
+
+<div class="product">
+<img src="photo2.JPG" alt="MEDI-ID მეორე ფერის სამაჯური">
+<h3>MEDI-ID 02</h3>
+<p>მეორე ფერის დიზაინი</p>
+<button onclick="chooseProduct('MEDI-ID 02')">არჩევა ↗</button>
+</div>
+
+<div class="product">
+<img src="mnishv.PNG" alt="MEDI-ID მესამე ფერის სამაჯური">
+<h3>MEDI-ID 03</h3>
+<p>მესამე ფერის დიზაინი</p>
+<button onclick="chooseProduct('MEDI-ID 03')">არჩევა ↗</button>
+</div>
+</div>
+<div class="selected" id="selectedProduct" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section id="demo">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">DISCOVER THE TECHNOLOGY</div>
+<h2>ორი ტექნოლოგია. <span class="accent">ერთი მიზანი.</span></h2>
+<p>აირჩიე ტექნოლოგია და გაეცანი მუშაობის პრინციპს.</p>
+</div>
+
+<div class="demo-grid reveal">
+<div>
+<div class="eyebrow">INTERACTIVE EXPERIENCE</div>
+<h3 id="demoTitle">QR კოდი</h3>
+<p class="muted" id="demoText">სამაჯურზე არსებული QR კოდის დასკანერებით შესაძლებელია მომხმარებლის ციფრულ პროფილზე გადასვლა.</p>
+
+<div class="switches">
+<button class="active" onclick="changeDemo('qr',this)">QR CODE</button>
+<button onclick="changeDemo('nfc',this)">NFC</button>
+</div>
+<p class="muted" id="demoMessage">აირჩიე ტექნოლოგია დამატებითი ინფორმაციისთვის.</p>
+</div>
+
+<div class="qr-image">
+<img src="photo.PNG" alt="MEDI-ID QR კოდი ტელეფონზე">
+<h3>MEDI-ID DIGITAL PROFILE</h3>
+<p>SCAN. CONNECT. STAY INFORMED.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+<div class="container">
+<div class="heading">
+<div class="eyebrow">HOW IT WORKS</div>
+<h2>მარტივი პროცესი</h2>
+<p>სამი ნაბიჯი ციფრულ პროფილამდე.</p>
+</div>
+
+<div class="steps reveal">
+<div class="step">
+<div class="number">01</div>
+<div class="icon">◉</div>
+<h3>ატარებ სამაჯურს</h3>
+<p>მსუბუქი და ყოველდღიურად სატარებელი აქსესუარი.</p>
+</div>
+<div class="step">
+<div class="number">02</div>
+<div class="icon">▦</div>
+<h3>სკანირება ან შეხება</h3>
+<p>QR კოდის ან NFC ჩიპის გამოყენებით გადადიხარ პროფილზე.</p>
+</div>
+<div class="step">
+<div class="number">03</div>
+<div class="icon">♡</div>
+<h3>ინფორმაციის მიღება</h3>
+<p>წვდომის პირობების დაცვით ხელმისაწვდომია მითითებული ინფორმაცია.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="products" id="features">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">PRODUCT FEATURES</div>
+<h2>რატომ MEDI-ID?</h2>
+<p>პროდუქტის მთავარი უპირატესობები.</p>
+</div>
+
+<div class="features reveal">
+<div class="feature"><div class="icon">▦</div><h3>QR კოდი</h3><p>პროფილზე გადასვლის მარტივი გზა.</p></div>
+<div class="feature"><div class="icon">◉</div><h3>NFC ტექნოლოგია</h3><p>წვდომა თავსებადი მოწყობილობის საშუალებით.</p></div>
+<div class="feature"><div class="icon">♙</div><h3>პერსონალური პროფილი</h3><p>მომხმარებელი თავად მართავს საკუთარ ინფორმაციას.</p></div>
+<div class="feature"><div class="icon">♢</div><h3>კონფიდენციალურობა</h3><p>მონაცემების უსაფრთხო დამუშავება პრიორიტეტია.</p></div>
+<div class="feature"><div class="icon">♡</div><h3>ოჯახის მხარდაჭერა</h3><p>გადაუდებელი საკონტაქტო პირის მითითება.</p></div>
+<div class="feature"><div class="icon">✦</div><h3>პერსონალიზაცია</h3><p>სამაჯურის დიზაინის არჩევის შესაძლებლობა.</p></div>
+</div>
+</div>
+</section>
+
+<!-- DIGITAL PROFILE -->
+<section class="profile-section" id="profile">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">YOUR PERSONAL SPACE</div>
+<h2>შექმენი შენი ციფრული პროფილი</h2>
+<p>შეავსე ველები და ნახე, როგორ შეიძლება გამოიყურებოდეს MEDI-ID პროფილი.</p>
+</div>
+
+<div class="profile-card">
+<div class="profile-top">
+<strong>♡ MEDI-ID PROFILE</strong>
+<span class="status">DEMO PROFILE</span>
+</div>
+
+<form id="profileForm">
+<div class="profile-grid">
+<label>სახელი<input id="pName" placeholder="მაგ. ნინო" required></label>
+<label>სისხლის ჯგუფი<input id="pBlood" placeholder="მაგ. A+"></label>
+<label>ალერგიები<input id="pAllergy" placeholder="მაგ. მტვერი"></label>
+<label>ქრონიკული მდგომარეობა<input id="pCondition" placeholder="მაგ. ასთმა"></label>
+<label>მედიკამენტები<input id="pMedicine" placeholder="მედიკამენტის დასახელება"></label>
+<label>საკონტაქტო პირი<input id="pContact" placeholder="სახელი და ტელეფონი"></label>
+</div>
+
+<div class="profile-actions">
+<button class="btn" type="submit">პროფილის ნახვა ↗</button>
+<button class="btn btn-outline" type="reset" style="color:#102849;border-color:#278bea">გასუფთავება</button>
+</div>
+</form>
+
+<div class="profile-result" id="profileResult" aria-live="polite"></div>
+<p style="font-size:10px;color:#71839b;margin-top:15px">
+საჩვენებელი დემოა. ინფორმაცია არ იგზავნება სერვერზე და არ ინახება მუდმივად. რეალურ სამედიცინო მონაცემებს ნუ შეიყვან.
+</p>
+</div>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">OUR ROADMAP</div>
+<h2>იდეიდან რეალურ პროდუქტამდე</h2>
+<p>MEDI-ID-ის განვითარების ექვსთვიანი გეგმა.</p>
+</div>
+
+<div class="roadmap reveal">
+<div class="road">
+<div class="month">01</div>
+<div><h3>კვლევა და დაგეგმვა</h3><p>მომხმარებლის საჭიროებების შესწავლა და პროდუქტის კონცეფციის ჩამოყალიბება.</p></div>
+</div>
+<div class="road">
+<div class="month">02</div>
+<div><h3>პროტოტიპის შექმნა</h3><p>სამაჯურის დიზაინისა და ციფრული პროფილის პირველი ვერსიის მომზადება.</p></div>
+</div>
+<div class="road">
+<div class="month">03</div>
+<div><h3>ტექნიკური ტესტირება</h3><p>QR და NFC ფუნქციების, კონფიდენციალურობისა და უსაფრთხოების შემოწმება.</p></div>
+</div>
+<div class="road">
+<div class="month">04</div>
+<div><h3>სატესტო პარტია</h3><p>პროდუქტის მცირე რაოდენობით დამზადება და მომხმარებლის უკუკავშირის მიღება.</p></div>
+</div>
+<div class="road">
+<div class="month">05</div>
+<div><h3>სატესტო მარკეტინგი</h3><p>თბილისში პროდუქტის პოპულარიზაცია და მომხმარებელთა ინტერესის შეფასება.</p></div>
+</div>
+<div class="road">
+<div class="month">06</div>
+<div><h3>შეფასება და გაუმჯობესება</h3><p>მიღებული შედეგების გაანალიზება და პროდუქტის საბოლოო ვერსიის დახვეწა.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SWOT -->
+<section class="swot" id="swot">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">STRATEGIC ANALYSIS</div>
+<h2>MEDI-ID <span class="accent">SWOT ანალიზი</span></h2>
+<p>დააჭირე თითოეულ ბლოკს დამატებითი ინფორმაციის სანახავად.</p>
+</div>
+
+<div class="swot-grid reveal">
+<div class="swot-card" onclick="toggleSwot(this)">
+<h3>✦ ძლიერი მხარეები</h3>
+<p>QR და NFC ტექნოლოგიების გაერთიანება.</p>
+<div class="extra">მომხმარებლის მიერ მართვადი ციფრული პროფილი და ყოველდღიური გამოყენების შესაძლებლობა.</div>
+</div>
+
+<div class="swot-card" onclick="toggleSwot(this)">
+<h3>↗ სუსტი მხარეები</h3>
+<p>პროდუქტის შესახებ ცნობადობის ნაკლებობა.</p>
+<div class="extra">საჭიროა მომხმარებლის ნდობის მოპოვება და პერსონალური ინფორმაციის უსაფრთხოების მაღალი სტანდარტების დაცვა.</div>
+</div>
+
+<div class="swot-card" onclick="toggleSwot(this)">
+<h3>◎ შესაძლებლობები</h3>
+<p>პარტნიორობა კლინიკებთან და აფთიაქებთან.</p>
+<div class="extra">ონლაინ გაყიდვების განვითარება, დიზაინის პერსონალიზაცია და სხვა ქალაქებში გაფართოება.</div>
+</div>
+
+<div class="swot-card" onclick="toggleSwot(this)">
+<h3>⚠ საფრთხეები</h3>
+<p>ტექნიკური პრობლემები და კონკურენცია.</p>
+<div class="extra">მონაცემთა გაჟონვის რისკი და მომხმარებლის ნდობაზე მოქმედი უსაფრთხოების საკითხები.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">FREQUENTLY ASKED QUESTIONS</div>
+<h2>ხშირად დასმული <span class="accent">კითხვები</span></h2>
+<p>ყველაფერი, რაც MEDI-ID-ის შესახებ უნდა იცოდე.</p>
+</div>
+
+<div class="faq">
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">რა არის MEDI-ID? <span>+</span></button>
+<div class="faq-a">MEDI-ID არის ციფრული სამედიცინო იდენტიფიკაციის სამაჯური, რომელიც QR კოდსა და NFC ტექნოლოგიას აერთიანებს და მომხმარებლის ციფრულ პროფილთან აკავშირებს.</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">რა ინფორმაცია შეიძლება განთავსდეს პროფილში? <span>+</span></button>
+<div class="faq-a">პროფილში შესაძლებელია განთავსდეს ალერგიები, ქრონიკული მდგომარეობები, მედიკამენტები და გადაუდებელი საკონტაქტო პირის ინფორმაცია.</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">როგორ მუშაობს QR და NFC? <span>+</span></button>
+<div class="faq-a">QR კოდი სკანირდება ტელეფონის კამერით, ხოლო NFC ფუნქცია თავსებად მოწყობილობასთან შეხებით მუშაობს. ორივე მომხმარებლის ციფრულ პროფილზე გადასვლის გზაა.</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">ანაცვლებს თუ არა MEDI-ID ექიმს? <span>+</span></button>
+<div class="faq-a">არა. MEDI-ID არ არის სამედიცინო ან სადიაგნოსტიკო მოწყობილობა და არ ანაცვლებს ექიმს, სამედიცინო დახმარებას ან გადაუდებელ მომსახურებას.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<div class="container">
+<div class="eyebrow">MEDI-ID — YOUR INFORMATION, WITH YOU</div>
+<h2>შენი ინფორმაცია <span class="accent">შენთან.</span></h2>
+<p>თანამედროვე ტექნოლოგია, რომელიც მნიშვნელოვან ინფორმაციას უფრო ხელმისაწვდომს ხდის.</p>
+<a href="#profile" class="btn">შექმენი შენი ციფრული პროფილი ↗</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footer">
+<img src="photo6.JPG" alt="MEDI-ID ლოგო">
+<p>© 2026 MEDI-ID. ყველა უფლება დაცულია.</p>
+<a href="#home" class="muted">თავში დაბრუნება ↑</a>
+</div>
+<p class="disclaimer">MEDI-ID არის კონცეფციისა და პროდუქტის დემონსტრაცია. ის არ ცვლის პროფესიულ სამედიცინო დახმარებას.</p>
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('navLinks').classList.toggle('show');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('show');
+ });
+});
+
+function chooseProduct(name){
+ document.getElementById('selectedProduct').textContent=
+ 'შენ აირჩიე: '+name+' — მადლობა ინტერესისთვის!';
+}
+
+function changeDemo(type,button){
+ document.querySelectorAll('.switches button').forEach(btn=>btn.classList.remove('active'));
+ button.classList.add('active');
+
+ const title=document.getElementById('demoTitle');
+ const text=document.getElementById('demoText');
+ const message=document.getElementById('demoMessage');
+
+ if(type==='qr'){
+  title.textContent='QR კოდი';
+  text.textContent='სამაჯურზე არსებული QR კოდის დასკანერებით შესაძლებელია მომხმარებლის ციფრულ პროფილზე გადასვლა.';
+  message.textContent='QR კოდი გამოიყენება ტელეფონის კამერის საშუალებით.';
+ }else{
+  title.textContent='NFC ტექნოლოგია';
+  text.textContent='NFC ტექნოლოგია თავსებად მოწყობილობასთან ახლოს მიტანის საშუალებით უზრუნველყოფს ციფრულ პროფილზე გადასვლას.';
+  message.textContent='NFC მუშაობს თავსებადი მოწყობილობის სამაჯურთან მიახლოებით.';
+ }
+}
+
+document.getElementById('profileForm').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const name=document.getElementById('pName').value.trim();
+ const blood=document.getElementById('pBlood').value.trim();
+ const allergy=document.getElementById('pAllergy').value.trim();
+ const condition=document.getElementById('pCondition').value.trim();
+ const medicine=document.getElementById('pMedicine').value.trim();
+ const contact=document.getElementById('pContact').value.trim();
+
+ const result=document.getElementById('profileResult');
+
+ const safe=value=>value ? value.replace(/[&<>"']/g,char=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+ }[char])) : 'არ არის მითითებული';
+
+ result.innerHTML=`
+  <h3>♡ ${safe(name)} — MEDI-ID PROFILE</h3>
+  <p><strong>სისხლის ჯგუფი:</strong> ${safe(blood)}</p>
+  <p><strong>ალერგიები:</strong> ${safe(allergy)}</p>
+  <p><strong>ქრონიკული მდგომარეობა:</strong> ${safe(condition)}</p>
+  <p><strong>მედიკამენტები:</strong> ${safe(medicine)}</p>
+  <p><strong>საკონტაქტო პირი:</strong> ${safe(contact)}</p>
+  <p style="margin-top:12px;color:#278bea">პროფილის დემო წარმატებით შეიქმნა.</p>
+ `;
+ result.classList.add('show');
+});
+
+document.getElementById('profileForm').addEventListener('reset',function(){
+ const result=document.getElementById('profileResult');
+ result.classList.remove('show');
+ result.innerHTML='';
+});
+
+function toggleSwot(card){
+ card.classList.toggle('open');
+}
+
+function toggleFaq(button){
+ const item=button.parentElement;
+ item.classList.toggle('open');
+ button.querySelector('span').textContent=
+  item.classList.contains('open') ? '−' : '+';
+}
+
+/* Scroll reveal animation */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
